@@ -1,33 +1,70 @@
-import { Tabs } from 'expo-router';
-import React from 'react';
+import { Tabs } from "expo-router";
+import React from "react";
+import { ChartNoAxesColumn, House, Sparkles, UserRound } from 'lucide-react-native';
 
-import { HapticTab } from '@/components/haptic-tab';
-import { IconSymbol } from '@/components/ui/icon-symbol';
-import { Colors } from '@/constants/theme';
-import { useColorScheme } from '@/hooks/use-color-scheme';
 
 export default function TabLayout() {
-  const colorScheme = useColorScheme();
-
   return (
     <Tabs
-      screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
-        headerShown: false,
-        tabBarButton: HapticTab,
-      }}>
+    screenOptions={{
+      headerShown: false,
+      tabBarActiveTintColor:  "#10b981",
+      tabBarInactiveTintColor: "#0b3d2e",
+      tabBarShowLabel: false,
+      tabBarStyle: {
+        backgroundColor: "#fff",
+        borderTopWidth: 1,
+        borderTopColor: "#10b981",
+        height: 70,
+        paddingTop: 5,
+      }
+    }}
+    >
       <Tabs.Screen
         name="index"
         options={{
-          title: 'Home',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="house.fill" color={color} />,
+          tabBarIcon: ({ color, focused }) => (
+            <House
+              size={26}
+              color={color}
+            />
+          ),
         }}
       />
+
       <Tabs.Screen
-        name="explore"
+        name="start"
         options={{
-          title: 'Explore',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="paperplane.fill" color={color} />,
+          tabBarIcon: ({ color }) => (
+            <Sparkles
+              size={26}
+              color={color}
+            />
+          ),
+        }}
+      />
+
+      <Tabs.Screen
+        name="total"
+        options={{
+          tabBarIcon: ({ color, focused }) => (
+            <ChartNoAxesColumn
+              size={26}
+              color={color}
+            />
+          ),
+        }}
+      />
+
+      <Tabs.Screen
+        name="profile"
+        options={{
+          tabBarIcon: ({ color, focused }) => (
+            <UserRound
+              size={26}
+              color={color}
+            />
+          ),
         }}
       />
     </Tabs>
